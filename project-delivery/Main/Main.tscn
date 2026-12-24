@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://qhxsj1p561pc"]
+
+[ext_resource type="Script" uid="uid://c1fjo2jb0wai5" path="res://Main/main.gd" id="1_83ytx"]
+[ext_resource type="PackedScene" uid="uid://np8p5sqbabos" path="res://3dBox/3dBox.tscn" id="1_lxy7q"]
+
+[node name="Node2D" type="Node2D" unique_id=1730709411]
+script = ExtResource("1_83ytx")
+
+[node name="SubViewportContainer" type="SubViewportContainer" parent="." unique_id=846630617]
+offset_left = 244.0
+offset_top = 244.0
+offset_right = 756.0
+offset_bottom = 756.0
+
+[node name="SubViewport" type="SubViewport" parent="SubViewportContainer" unique_id=1263455923]
+handle_input_locally = false
+render_target_update_mode = 4
+
+[node name="Node3D" parent="SubViewportContainer/SubViewport" unique_id=884322074 instance=ExtResource("1_lxy7q")]
+
+[connection signal="mouse_entered" from="SubViewportContainer" to="." method="_on_sub_viewport_container_mouse_entered"]
+[connection signal="mouse_exited" from="SubViewportContainer" to="." method="_on_sub_viewport_container_mouse_exited"]
