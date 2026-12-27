@@ -6,17 +6,31 @@
 [node name="Node2D" type="Node2D" unique_id=1730709411]
 script = ExtResource("1_83ytx")
 
-[node name="SubViewportContainer" type="SubViewportContainer" parent="." unique_id=846630617]
-offset_left = 244.0
-offset_top = 244.0
-offset_right = 756.0
-offset_bottom = 756.0
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1326469053]
+offset_right = 2560.0
+offset_bottom = 1440.0
 
-[node name="SubViewport" type="SubViewport" parent="SubViewportContainer" unique_id=1263455923]
+[node name="BoxHolder" type="Control" parent="." unique_id=1907306715]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 780.0
+offset_top = 220.0
+offset_right = 1780.0
+offset_bottom = 1220.0
+
+[node name="SubViewportContainer" type="SubViewportContainer" parent="BoxHolder" unique_id=846630617]
+layout_mode = 0
+offset_left = 150.0
+offset_top = 150.0
+offset_right = 850.0
+offset_bottom = 850.0
+
+[node name="SubViewport" type="SubViewport" parent="BoxHolder/SubViewportContainer" unique_id=1263455923]
 handle_input_locally = false
+size = Vector2i(700, 700)
 render_target_update_mode = 4
 
-[node name="Node3D" parent="SubViewportContainer/SubViewport" unique_id=884322074 instance=ExtResource("1_lxy7q")]
+[node name="Node3D" parent="BoxHolder/SubViewportContainer/SubViewport" unique_id=884322074 instance=ExtResource("1_lxy7q")]
 
-[connection signal="mouse_entered" from="SubViewportContainer" to="." method="_on_sub_viewport_container_mouse_entered"]
-[connection signal="mouse_exited" from="SubViewportContainer" to="." method="_on_sub_viewport_container_mouse_exited"]
+[connection signal="mouse_entered" from="BoxHolder/SubViewportContainer" to="." method="_on_sub_viewport_container_mouse_entered"]
+[connection signal="mouse_exited" from="BoxHolder/SubViewportContainer" to="." method="_on_sub_viewport_container_mouse_exited"]
