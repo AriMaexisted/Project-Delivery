@@ -1,0 +1,97 @@
+[gd_scene format=3 uid="uid://np8p5sqbabos"]
+
+[ext_resource type="Script" uid="uid://ciljvdcfbfj6d" path="res://3dBox/3d_box.gd" id="1_h1yix"]
+[ext_resource type="Texture2D" uid="uid://dy35h5kox1dqm" path="res://icon.svg" id="2_jy5b4"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_xgfms"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_l728m"]
+albedo_color = Color(0, 1, 0, 1)
+albedo_texture = ExtResource("2_jy5b4")
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_jy5b4"]
+material = SubResource("StandardMaterial3D_l728m")
+size = Vector2(1, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8ykuw"]
+albedo_color = Color(1, 0, 1, 1)
+albedo_texture = ExtResource("2_jy5b4")
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_6a6f5"]
+material = SubResource("StandardMaterial3D_8ykuw")
+size = Vector2(1, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_v7u2n"]
+albedo_color = Color(0, 0, 1, 1)
+albedo_texture = ExtResource("2_jy5b4")
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_l4pfs"]
+material = SubResource("StandardMaterial3D_v7u2n")
+size = Vector2(1, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_a00d1"]
+albedo_color = Color(1, 1, 0, 1)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_v66rb"]
+material = SubResource("StandardMaterial3D_a00d1")
+size = Vector2(1, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_rfhu1"]
+albedo_color = Color(1, 0, 0, 1)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_ehiar"]
+material = SubResource("StandardMaterial3D_rfhu1")
+size = Vector2(1, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_uq7yh"]
+albedo_color = Color(0, 1, 1, 1)
+albedo_texture = ExtResource("2_jy5b4")
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_fevj5"]
+material = SubResource("StandardMaterial3D_uq7yh")
+size = Vector2(1, 1)
+
+[sub_resource type="Environment" id="Environment_xgfms"]
+background_mode = 1
+background_color = Color(0.58871776, 0.72268766, 0.9968665, 1)
+
+[node name="Node3D" type="Node3D" unique_id=884322074]
+script = ExtResource("1_h1yix")
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=1089915754]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 2)
+
+[node name="Box" type="CharacterBody3D" parent="." unique_id=269735002]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Box" unique_id=2075870765]
+shape = SubResource("BoxShape3D_xgfms")
+
+[node name="Top" type="MeshInstance3D" parent="Box" unique_id=1516103261]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+mesh = SubResource("PlaneMesh_jy5b4")
+
+[node name="Bottom" type="MeshInstance3D" parent="Box" unique_id=1405000457]
+transform = Transform3D(1, 0, 0, 0, -1, 8.742278e-08, 0, -8.742278e-08, -1, 0, -0.5, 0)
+mesh = SubResource("PlaneMesh_6a6f5")
+
+[node name="Front" type="MeshInstance3D" parent="Box" unique_id=152676433]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0.5)
+mesh = SubResource("PlaneMesh_l4pfs")
+
+[node name="Back" type="MeshInstance3D" parent="Box" unique_id=328346655]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, -0.5)
+mesh = SubResource("PlaneMesh_v66rb")
+
+[node name="Right" type="MeshInstance3D" parent="Box" unique_id=1755054364]
+transform = Transform3D(-4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, 0, 1, 0.5, 0, 0)
+mesh = SubResource("PlaneMesh_ehiar")
+
+[node name="Left" type="MeshInstance3D" parent="Box" unique_id=1322550178]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, -0.5, 0, 0)
+mesh = SubResource("PlaneMesh_fevj5")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=110604083]
+environment = SubResource("Environment_xgfms")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=277048717]
+transform = Transform3D(1, 0, 0, 0, 0.70710677, 0.70710677, 0, -0.70710677, 0.70710677, 0, 4, 2)

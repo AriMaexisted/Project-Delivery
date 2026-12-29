@@ -3,36 +3,53 @@ extends Node3D
 var rotating = false
 
 var foo = 0
-var target:Vector3
+var target:Quaternion
 
 @onready var box:CharacterBody3D = $Box
 
 func _ready() -> void:
-	target = box.global_rotation
+	target = box.quaternion
 
 func _process(delta: float) -> void:
-	if(Input.is_action_just_pressed("up")):
-		target.x -= PI/2
-	if(Input.is_action_just_pressed("down")):
-		target.x += PI/2
-	if(Input.is_action_just_pressed("left")):
-		target.y -= PI/2
-	if(Input.is_action_just_pressed("right")):
-		target.y += PI/2
-	if(Input.is_action_just_pressed("clock")):
-		target.z -= PI/2
-	if(Input.is_action_just_pressed("counterclock")):
-		target.z += PI/2
-	var step = 1.0 - exp(-15.0 * delta)
-	box.global_rotation.x = lerp_angle(box.global_rotation.x, target.x, step)
-	box.global_rotation.y = lerp_angle(box.global_rotation.y, target.y, step)
-	box.global_rotation.z = lerp_angle(box.global_rotation.z, target.z, step)
+	var diff := Quaternion.IDENTITY
 	
-	#if(target.is_equal_approx(box.global_rotation)):
+	if(Input.is_action_just_pressed("up")):
+		diff = Quaternion(Vector3.RIGHT, -PI/2.0) * diff
+	if(Input.is_action_just_pressed("down")):
+		diff = Quaternion(Vector3.RIGHT, PI/2.0) * diff
+	if(Input.is_action_just_pressed("left")):
+		diff = Quaternion(Vector3.UP, -PI/2.0) * diff
+	if(Input.is_action_just_pressed("right")):
+		diff = Quaternion(Vector3.UP, PI/2.0) * diff
+	if(Input.is_action_just_pressed("clock")):
+		diff = Quaternion(Vector3.BACK, -PI/2.0) * diff
+	if(Input.is_action_just_pressed("counterclock")):
+		diff = Quaternion(Vector3.BACK, PI/2.0) * diff
+	
+	if diff:
+		target = (diff*target).normalized()
+		
+	var step = 1.0 - exp(-15.0 * delta)
+	box.quaternion = box.quaternion.slerp(target, step)
+	
+	#if(target != box.rotation):
+	#	var diff := target - box.rotation
+	#	if(diff.length() < 0.1):
+	#		box.rotation += diff
+	#	else:
+	#		#box.global_rotation = lerp(box.global_rotation, target, step)
+	#		box.rotation += diff/5
+
+	
+	#if(abs((box.global_rotation - target).length()) < 2.0):
+	#	box.global_rotation = target
+	
+	#if(target == box.global_rotation):
 	#	print("ah")
 	#	box.global_rotation = target.posmod(TAU).snapped(Vector3(PI/2,PI/2,PI/2))
 	#	target = target.posmod(TAU).snapped(Vector3(PI/2,PI/2,PI/2))
-	print(box.global_rotation)
+	#if(abs(target.x))
+	#print(box.global_rotation)
 	#print(box.global_rotation / (PI/2))
 	
 	#if(Input.is_action_just_pressed("click")):
