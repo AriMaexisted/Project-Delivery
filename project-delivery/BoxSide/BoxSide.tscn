@@ -1,0 +1,34 @@
+[gd_scene format=3 uid="uid://dqktivws5gbec"]
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_5xw7t"]
+viewport_path = NodePath("SubViewport")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_l728m"]
+resource_local_to_scene = true
+albedo_texture = SubResource("ViewportTexture_5xw7t")
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_ddbjl"]
+resource_local_to_scene = true
+material = SubResource("StandardMaterial3D_l728m")
+size = Vector2(1, 1)
+
+[node name="BoxSide" type="MeshInstance3D" unique_id=476345809]
+mesh = SubResource("PlaneMesh_ddbjl")
+
+[node name="SubViewport" type="SubViewport" parent="." unique_id=1454187488]
+
+[node name="Label" type="Label" parent="SubViewport" unique_id=23408218]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -11.5
+offset_right = 20.0
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+text = "Hello Everyone"
+horizontal_alignment = 1
+vertical_alignment = 1

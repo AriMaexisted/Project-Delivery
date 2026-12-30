@@ -14,17 +14,17 @@ func _process(delta: float) -> void:
 	var diff := Quaternion.IDENTITY
 	
 	if(Input.is_action_just_pressed("up")):
-		diff = Quaternion(Vector3.RIGHT, -PI/2.0) * diff
-	if(Input.is_action_just_pressed("down")):
 		diff = Quaternion(Vector3.RIGHT, PI/2.0) * diff
+	if(Input.is_action_just_pressed("down")):
+		diff = Quaternion(Vector3.RIGHT, -PI/2.0) * diff
 	if(Input.is_action_just_pressed("left")):
-		diff = Quaternion(Vector3.UP, -PI/2.0) * diff
-	if(Input.is_action_just_pressed("right")):
 		diff = Quaternion(Vector3.UP, PI/2.0) * diff
+	if(Input.is_action_just_pressed("right")):
+		diff = Quaternion(Vector3.UP, -PI/2.0) * diff
 	if(Input.is_action_just_pressed("clock")):
 		diff = Quaternion(Vector3.BACK, -PI/2.0) * diff
 	if(Input.is_action_just_pressed("counterclock")):
-		diff = Quaternion(Vector3.BACK, PI/2.0) * diff
+		diff = Quaternion(Vector3.BACK, PI/2.0) * dif
 	
 	if diff:
 		target = (diff*target).normalized()
