@@ -2,6 +2,106 @@
 
 [ext_resource type="Script" uid="uid://c1fjo2jb0wai5" path="res://Main/main.gd" id="1_83ytx"]
 [ext_resource type="PackedScene" uid="uid://np8p5sqbabos" path="res://3dBox/3dBox.tscn" id="1_lxy7q"]
+[ext_resource type="Texture2D" uid="uid://bxs51jqcg467m" path="res://Assets/PlaceholderPages.png" id="3_amygn"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qg80j"]
+bg_color = Color(0.7007776, 0.59076256, 0.21808925, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bor5n"]
+bg_color = Color(0.89403796, 0.77038723, 0.3663846, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_kf8jr"]
+bg_color = Color(0.85656726, 0.7317616, 0.31803733, 1)
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 5
+border_color = Color(0.99838406, 0.3084261, 0.55370504, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_kmnsd"]
+bg_color = Color(0, 0.731613, 0.8201992, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ps1la"]
+bg_color = Color(0.8346142, 0.83461434, 0.8346141, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_83ytx"]
+bg_color = Color(1, 1, 0.5921569, 1)
+border_width_left = 10
+border_width_top = 10
+border_width_right = 10
+border_width_bottom = 10
+border_color = Color(0.4979987, 0.48947328, 0, 1)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ps1la"]
+atlas = ExtResource("3_amygn")
+region = Rect2(0, 0, 580, 980)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6aewd"]
+atlas = ExtResource("3_amygn")
+region = Rect2(580, 0, 580, 980)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_u2i7p"]
+atlas = ExtResource("3_amygn")
+region = Rect2(1160, 0, 580, 980)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hh5pf"]
+atlas = ExtResource("3_amygn")
+region = Rect2(0, 980, 580, 980)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qg80j"]
+atlas = ExtResource("3_amygn")
+region = Rect2(580, 980, 580, 980)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bor5n"]
+atlas = ExtResource("3_amygn")
+region = Rect2(1160, 980, 580, 980)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wltqy"]
+atlas = ExtResource("3_amygn")
+region = Rect2(0, 1960, 580, 980)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kf8jr"]
+atlas = ExtResource("3_amygn")
+region = Rect2(580, 1960, 580, 980)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kmnsd"]
+atlas = ExtResource("3_amygn")
+region = Rect2(1160, 1960, 580, 980)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_h5g1y"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ps1la")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6aewd")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_u2i7p")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hh5pf")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qg80j")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bor5n")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wltqy")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kf8jr")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kmnsd")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
 
 [node name="Node2D" type="Node2D" unique_id=1730709411]
 script = ExtResource("1_83ytx")
@@ -31,5 +131,84 @@ render_target_update_mode = 4
 [node name="Node3D" parent="BoxHolder/SubViewportContainer/SubViewport" unique_id=884322074 instance=ExtResource("1_lxy7q")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.02960682, -0.09632254, 0.04378748)
 
+[node name="TabBar" type="TabBar" parent="." unique_id=1610799745]
+offset_left = 1960.0
+offset_top = 400.0
+offset_right = 2276.0
+offset_bottom = 440.0
+theme_override_styles/tab_unselected = SubResource("StyleBoxFlat_qg80j")
+theme_override_styles/tab_hovered = SubResource("StyleBoxFlat_bor5n")
+theme_override_styles/tab_selected = SubResource("StyleBoxFlat_kf8jr")
+theme_override_styles/tab_focus = SubResource("StyleBoxFlat_kmnsd")
+current_tab = 0
+tab_sizing = 3
+close_with_middle_mouse = false
+tab_count = 2
+tab_0/title = "Notebook"
+tab_1/title = "Manual"
+
+[node name="Notebook" type="Control" parent="." unique_id=854337338]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 1960.0
+offset_top = 440.0
+offset_right = 2560.0
+offset_bottom = 1440.0
+
+[node name="TextEdit" type="TextEdit" parent="Notebook" unique_id=41802146]
+layout_mode = 0
+offset_right = 600.0
+offset_bottom = 1000.0
+theme_override_colors/caret_color = Color(0, 0, 0, 1)
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = SubResource("StyleBoxFlat_ps1la")
+
+[node name="Manual" type="Control" parent="." unique_id=1528210103]
+visible = false
+layout_mode = 3
+anchors_preset = 0
+offset_left = 1960.0
+offset_top = 440.0
+offset_right = 2560.0
+offset_bottom = 1440.0
+
+[node name="ColorRect" type="ColorRect" parent="Manual" unique_id=859109036]
+layout_mode = 0
+offset_right = 600.0
+offset_bottom = 1000.0
+color = Color(1, 1, 0.5921569, 1)
+
+[node name="Panel" type="Panel" parent="Manual" unique_id=365193830]
+layout_mode = 0
+offset_right = 600.0
+offset_bottom = 1000.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_83ytx")
+
+[node name="ManualSprite" type="AnimatedSprite2D" parent="Manual/Panel" unique_id=1035281644]
+position = Vector2(300, 500)
+sprite_frames = SubResource("SpriteFrames_h5g1y")
+
+[node name="Previous" type="Button" parent="Manual/Panel" unique_id=652015282]
+layout_mode = 0
+offset_left = 100.0
+offset_top = 900.0
+offset_right = 228.0
+offset_bottom = 964.0
+theme_override_font_sizes/font_size = 32
+text = "← Prev"
+
+[node name="Next" type="Button" parent="Manual/Panel" unique_id=651527754]
+layout_mode = 0
+offset_left = 400.0
+offset_top = 900.0
+offset_right = 528.0
+offset_bottom = 964.0
+theme_override_font_sizes/font_size = 32
+text = "Next →"
+
 [connection signal="mouse_entered" from="BoxHolder/SubViewportContainer" to="." method="_on_sub_viewport_container_mouse_entered"]
 [connection signal="mouse_exited" from="BoxHolder/SubViewportContainer" to="." method="_on_sub_viewport_container_mouse_exited"]
+[connection signal="tab_changed" from="TabBar" to="." method="_on_tab_bar_tab_changed"]
+[connection signal="pressed" from="Manual/Panel/Previous" to="." method="_on_previous_pressed"]
+[connection signal="pressed" from="Manual/Panel/Next" to="." method="_on_next_pressed"]

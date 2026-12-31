@@ -22,37 +22,38 @@ func _ready() -> void:
 			boxSides.append(child)
 
 func _process(delta: float) -> void:
-	var diff := Quaternion.IDENTITY
-	
-	if(Input.is_action_just_pressed("up")):
-		diff = Quaternion(Vector3.RIGHT, PI/2.0) * diff
-	if(Input.is_action_just_pressed("down")):
-		diff = Quaternion(Vector3.RIGHT, -PI/2.0) * diff
-	if(Input.is_action_just_pressed("left")):
-		diff = Quaternion(Vector3.UP, PI/2.0) * diff
-	if(Input.is_action_just_pressed("right")):
-		diff = Quaternion(Vector3.UP, -PI/2.0) * diff
-	if(Input.is_action_just_pressed("clock")):
-		diff = Quaternion(Vector3.BACK, -PI/2.0) * diff
-	if(Input.is_action_just_pressed("counterclock")):
-		diff = Quaternion(Vector3.BACK, PI/2.0) * diff
-	
-	if diff:
-		target = (diff*target).normalized()
+	if Global.controllingBox:
+		var diff := Quaternion.IDENTITY
 		
-	var step = 1.0 - exp(-15.0 * delta)
-	box.quaternion = box.quaternion.slerp(target, step)
-	camera.position = camera.position.lerp(mouseTarget, step)
+		if(Input.is_action_just_pressed("up")):
+			diff = Quaternion(Vector3.RIGHT, PI/2.0) * diff
+		if(Input.is_action_just_pressed("down")):
+			diff = Quaternion(Vector3.RIGHT, -PI/2.0) * diff
+		if(Input.is_action_just_pressed("left")):
+			diff = Quaternion(Vector3.UP, PI/2.0) * diff
+		if(Input.is_action_just_pressed("right")):
+			diff = Quaternion(Vector3.UP, -PI/2.0) * diff
+		if(Input.is_action_just_pressed("clock")):
+			diff = Quaternion(Vector3.BACK, -PI/2.0) * diff
+		if(Input.is_action_just_pressed("counterclock")):
+			diff = Quaternion(Vector3.BACK, PI/2.0) * diff
 	
-	if(Input.is_action_just_pressed("zoomIn")):
-		zoom(-zoomScale)
-	if(Input.is_action_just_pressed("zoomOut")):
-		zoom(zoomScale)
+		if diff:
+			target = (diff*target).normalized()
+		
+		var step = 1.0 - exp(-15.0 * delta)
+		box.quaternion = box.quaternion.slerp(target, step)
+		camera.position = camera.position.lerp(mouseTarget, step)
 	
-	if(Input.is_action_just_pressed("resetView")):
-		camera.position = Vector3(0,0,2)
-		mouseTarget = Vector3(0,0,2)
-		camera.fov = 75.0
+		if(Input.is_action_just_pressed("zoomIn")):
+			zoom(-zoomScale)
+		if(Input.is_action_just_pressed("zoomOut")):
+			zoom(zoomScale)
+	
+		if(Input.is_action_just_pressed("resetView")):
+			camera.position = Vector3(0,0,2)
+			mouseTarget = Vector3(0,0,2)
+			camera.fov = 75.0
 		
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventMagnifyGesture:
