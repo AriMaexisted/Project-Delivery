@@ -13,8 +13,13 @@ var mouseSens = 1.2
 
 @onready var box:CharacterBody3D = $Box
 
+var boxSides = []
+
 func _ready() -> void:
 	target = box.quaternion
+	for child in $Box.get_children():
+		if(child is BoxSide):
+			boxSides.append(child)
 
 func _process(delta: float) -> void:
 	var diff := Quaternion.IDENTITY
@@ -44,8 +49,6 @@ func _process(delta: float) -> void:
 	if(Input.is_action_just_pressed("zoomOut")):
 		zoom(zoomScale)
 	
-	
-	
 	if(Input.is_action_just_pressed("resetView")):
 		camera.position = Vector3(0,0,2)
 		mouseTarget = Vector3(0,0,2)
@@ -58,7 +61,6 @@ func _unhandled_input(event: InputEvent) -> void:
 		elif event.factor < 1.0:
 			zoom(zoomScale)
 			
-	print(event)
 			
 	if event is InputEventMouseMotion and Input.is_action_pressed("rightClick"):
 		var mouseMult = (camera.fov/75.0) * 0.001
@@ -69,3 +71,5 @@ func _unhandled_input(event: InputEvent) -> void:
 
 func zoom(amount:float):
 	$Camera3D.fov += amount
+
+	

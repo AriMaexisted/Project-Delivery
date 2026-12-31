@@ -1,5 +1,8 @@
 [gd_scene format=3 uid="uid://dqktivws5gbec"]
 
+[ext_resource type="Script" uid="uid://b2ybr0b0e2lub" path="res://BoxSide/box_side.gd" id="1_ddbjl"]
+[ext_resource type="Texture2D" uid="uid://dy35h5kox1dqm" path="res://icon.svg" id="2_77gs5"]
+
 [sub_resource type="ViewportTexture" id="ViewportTexture_5xw7t"]
 viewport_path = NodePath("SubViewport")
 
@@ -14,6 +17,7 @@ size = Vector2(1, 1)
 
 [node name="BoxSide" type="MeshInstance3D" unique_id=476345809]
 mesh = SubResource("PlaneMesh_ddbjl")
+script = ExtResource("1_ddbjl")
 
 [node name="SubViewport" type="SubViewport" parent="." unique_id=1454187488]
 
@@ -32,3 +36,8 @@ grow_vertical = 2
 text = "Hello Everyone"
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="Sprite2D" type="Sprite2D" parent="SubViewport" unique_id=57583588]
+visible = false
+position = Vector2(64, 64)
+texture = ExtResource("2_77gs5")
