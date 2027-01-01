@@ -131,6 +131,52 @@ render_target_update_mode = 4
 [node name="Node3D" parent="BoxHolder/SubViewportContainer/SubViewport" unique_id=884322074 instance=ExtResource("1_lxy7q")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.02960682, -0.09632254, 0.04378748)
 
+[node name="Up" type="Button" parent="BoxHolder" unique_id=201569375]
+layout_mode = 0
+offset_left = 450.0
+offset_right = 550.0
+offset_bottom = 50.0
+text = "UP"
+
+[node name="Down" type="Button" parent="BoxHolder" unique_id=1228601906]
+layout_mode = 0
+offset_left = 450.0
+offset_top = 950.0
+offset_right = 550.0
+offset_bottom = 1000.0
+text = "DOWN"
+
+[node name="Left" type="Button" parent="BoxHolder" unique_id=1667935375]
+layout_mode = 0
+offset_left = 950.0
+offset_top = 450.0
+offset_right = 1000.0
+offset_bottom = 550.0
+text = "LEFT"
+
+[node name="Right" type="Button" parent="BoxHolder" unique_id=1117377256]
+layout_mode = 0
+offset_top = 450.0
+offset_right = 50.0
+offset_bottom = 550.0
+text = "Right"
+
+[node name="CC" type="Button" parent="BoxHolder" unique_id=1633214719]
+layout_mode = 0
+offset_left = 50.0
+offset_top = 50.0
+offset_right = 100.0
+offset_bottom = 100.0
+text = "CC"
+
+[node name="RC" type="Button" parent="BoxHolder" unique_id=1614657820]
+layout_mode = 0
+offset_left = 900.0
+offset_top = 50.0
+offset_right = 950.0
+offset_bottom = 100.0
+text = "RC"
+
 [node name="TabBar" type="TabBar" parent="." unique_id=1610799745]
 offset_left = 1960.0
 offset_top = 400.0
@@ -155,14 +201,29 @@ offset_top = 440.0
 offset_right = 2560.0
 offset_bottom = 1440.0
 
-[node name="TextEdit" type="TextEdit" parent="Notebook" unique_id=41802146]
+[node name="ColorRect" type="ColorRect" parent="Notebook" unique_id=635160211]
 layout_mode = 0
 offset_right = 600.0
 offset_bottom = 1000.0
+color = Color(1, 1, 0.5921569, 1)
+
+[node name="Panel" type="Panel" parent="Notebook" unique_id=2058782687]
+layout_mode = 0
+offset_left = 10.0
+offset_top = 10.0
+offset_right = 590.0
+offset_bottom = 990.0
+
+[node name="TextEdit" type="TextEdit" parent="Notebook/Panel" unique_id=41802146]
+layout_mode = 0
+offset_right = 580.0
+offset_bottom = 980.0
 theme_override_colors/caret_color = Color(0, 0, 0, 1)
 theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_placeholder_color = Color(0.35156232, 0.35156316, 0.35156256, 1)
 theme_override_font_sizes/font_size = 20
 theme_override_styles/normal = SubResource("StyleBoxFlat_ps1la")
+placeholder_text = "Start typing notes here..."
 
 [node name="Manual" type="Control" parent="." unique_id=1528210103]
 visible = false
@@ -207,8 +268,16 @@ offset_bottom = 964.0
 theme_override_font_sizes/font_size = 32
 text = "Next →"
 
+[connection signal="mouse_entered" from="BoxHolder" to="." method="_on_box_holder_mouse_entered"]
+[connection signal="mouse_exited" from="BoxHolder" to="." method="_on_box_holder_mouse_exited"]
 [connection signal="mouse_entered" from="BoxHolder/SubViewportContainer" to="." method="_on_sub_viewport_container_mouse_entered"]
 [connection signal="mouse_exited" from="BoxHolder/SubViewportContainer" to="." method="_on_sub_viewport_container_mouse_exited"]
+[connection signal="button_down" from="BoxHolder/Up" to="." method="_on_up_button_down"]
+[connection signal="button_down" from="BoxHolder/Down" to="." method="_on_down_button_down"]
+[connection signal="button_down" from="BoxHolder/Left" to="." method="_on_left_button_down"]
+[connection signal="button_down" from="BoxHolder/Right" to="." method="_on_right_button_down"]
+[connection signal="button_down" from="BoxHolder/CC" to="." method="_on_cc_button_down"]
+[connection signal="button_down" from="BoxHolder/RC" to="." method="_on_rc_button_down"]
 [connection signal="tab_changed" from="TabBar" to="." method="_on_tab_bar_tab_changed"]
 [connection signal="pressed" from="Manual/Panel/Previous" to="." method="_on_previous_pressed"]
 [connection signal="pressed" from="Manual/Panel/Next" to="." method="_on_next_pressed"]

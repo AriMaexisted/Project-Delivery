@@ -3,17 +3,15 @@ extends Node2D
 var manualPage = 0
 @onready var manualSprite := $Manual/Panel/ManualSprite
 
-#func _process(delta: float) -> void:
-	#if insideInput and Input.is_action_pressed("click"):
-		#print("Hello")
-	#else:
-		#print("bye")
+@onready var tabs := [$Notebook, $Manual]
 
-func _on_sub_viewport_container_mouse_entered() -> void:
-	Global.controllingBox = true
+const boxBounds := Rect2(780, 220, 1000, 1000)
 
-func _on_sub_viewport_container_mouse_exited() -> void:
-	Global.controllingBox = false
+func _process(delta: float) -> void:
+	if (boxBounds.has_point(get_global_mouse_position())):
+		Global.controllingBox = true
+	else:
+		Global.controllingBox = false
 
 func _on_previous_pressed() -> void:
 	manualPage -= 1
@@ -30,12 +28,27 @@ func updateManualPage():
 		manualPage = 0
 	manualSprite.frame = manualPage
 
-@onready var tabs := [$Notebook, $Manual]
-
-
-
 func _on_tab_bar_tab_changed(tab: int) -> void:
 	print(tab)
 	for ntab in tabs:
 		ntab.visible = false
 	tabs[tab].visible = true
+
+
+func _on_up_button_down() -> void:
+	Global.boxDiff = Quaternion(Vector3.RIGHT, PI/2.0) * Global.boxDiff
+
+func _on_down_button_down() -> void:
+	Global.boxDiff = Quaternion(Vector3.RIGHT, -PI/2.0) * Global.boxDiff
+
+func _on_left_button_down() -> void:
+	Global.boxDiff = Quaternion(Vector3.UP, PI/2.0) * Global.boxDiff
+
+func _on_right_button_down() -> void:
+	Global.boxDiff = Quaternion(Vector3.UP, -PI/2.0) * Global.boxDiff
+
+func _on_cc_button_down() -> void:
+	Global.boxDiff = Quaternion(Vector3.BACK, PI/2.0) * Global.boxDiff
+
+func _on_rc_button_down() -> void:
+	Global.boxDiff = Quaternion(Vector3.BACK, -PI/2.0) * Global.boxDiff

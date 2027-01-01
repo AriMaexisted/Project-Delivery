@@ -23,27 +23,29 @@ func _ready() -> void:
 
 func _process(delta: float) -> void:
 	if Global.controllingBox:
-		var diff := Quaternion.IDENTITY
+		
 		
 		if(Input.is_action_just_pressed("up")):
-			diff = Quaternion(Vector3.RIGHT, PI/2.0) * diff
+			Global.boxDiff = Quaternion(Vector3.RIGHT, PI/2.0) * Global.boxDiff
 		if(Input.is_action_just_pressed("down")):
-			diff = Quaternion(Vector3.RIGHT, -PI/2.0) * diff
+			Global.boxDiff = Quaternion(Vector3.RIGHT, -PI/2.0) * Global.boxDiff
 		if(Input.is_action_just_pressed("left")):
-			diff = Quaternion(Vector3.UP, PI/2.0) * diff
+			Global.boxDiff = Quaternion(Vector3.UP, PI/2.0) * Global.boxDiff
 		if(Input.is_action_just_pressed("right")):
-			diff = Quaternion(Vector3.UP, -PI/2.0) * diff
+			Global.boxDiff = Quaternion(Vector3.UP, -PI/2.0) * Global.boxDiff
 		if(Input.is_action_just_pressed("clock")):
-			diff = Quaternion(Vector3.BACK, -PI/2.0) * diff
+			Global.boxDiff = Quaternion(Vector3.BACK, -PI/2.0) * Global.boxDiff
 		if(Input.is_action_just_pressed("counterclock")):
-			diff = Quaternion(Vector3.BACK, PI/2.0) * diff
+			Global.boxDiff = Quaternion(Vector3.BACK, PI/2.0) * Global.boxDiff
 	
-		if diff:
-			target = (diff*target).normalized()
+		if Global.boxDiff:
+			target = (Global.boxDiff*target).normalized()
 		
 		var step = 1.0 - exp(-15.0 * delta)
 		box.quaternion = box.quaternion.slerp(target, step)
 		camera.position = camera.position.lerp(mouseTarget, step)
+		
+		Global.boxDiff = Quaternion.IDENTITY
 	
 		if(Input.is_action_just_pressed("zoomIn")):
 			zoom(-zoomScale)
@@ -72,5 +74,3 @@ func _unhandled_input(event: InputEvent) -> void:
 
 func zoom(amount:float):
 	$Camera3D.fov += amount
-
-	
