@@ -8,6 +8,8 @@ var zoomScale = 10.0
 
 var mouseSens = 1.2
 
+signal test
+
 @onready var camera := $Camera3D
 @onready var mouseTarget:Vector3 = camera.position
 

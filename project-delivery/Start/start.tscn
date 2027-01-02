@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://7ayp4d6027hs"]
+
+[node name="Start" type="Control" unique_id=992068134]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1672225]
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1195499042]
+layout_mode = 0
+offset_right = 2560.0
+offset_bottom = 1440.0
+color = Color(0.8371377, 0.75464505, 0, 1)
+
+[node name="Button" type="Button" parent="." unique_id=941840590]
+layout_mode = 0
+offset_left = 1101.0
+offset_top = 722.0
+offset_right = 1601.0
+offset_bottom = 922.0
+text = "Start"

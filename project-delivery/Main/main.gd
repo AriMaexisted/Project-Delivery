@@ -52,3 +52,26 @@ func _on_cc_button_down() -> void:
 
 func _on_rc_button_down() -> void:
 	Global.boxDiff = Quaternion(Vector3.BACK, -PI/2.0) * Global.boxDiff
+	
+	
+
+@onready var stampAnimation:AnimationPlayer = $Stamps/AnimationPlayer
+@onready var stampCloseButton:Button = $Stamps/Close
+@onready var stampOpenButton:Button = $Stamps/Open
+
+func _on_close_pressed() -> void:
+	closeStampTray()
+	
+func _on_open_pressed() -> void:
+	openStampTray()
+	
+func openStampTray():
+	stampAnimation.play("StampTrayOpen")
+	stampCloseButton.show()
+	stampOpenButton.hide()
+	
+func closeStampTray():
+	stampAnimation.play("StampTrayClose")
+	stampCloseButton.hide()
+	stampOpenButton.show()
+	
